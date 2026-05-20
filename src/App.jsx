@@ -26,46 +26,15 @@ function App() {
     goal: fitness.goal || "General Fitness",
     calories: fitness.calories || "220",
   };
-
+//Write your JavaScript code here
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault();
+    
 
-    if (!formData.name || !formData.workout || !formData.duration || !formData.intensity || !formData.goal || !formData.calories) {
-      alert("Please fill all fields");
-      return;
-    }
-
-    if (isNaN(formData.duration) || Number(formData.duration) <= 0) {
-      alert("Duration must be a number greater than 0");
-      return;
-    }
-
-    if (isNaN(formData.calories) || Number(formData.calories) <= 0) {
-      alert("Calories must be a number greater than 0");
-      return;
-    }
-
-    setFitness((prev) => ({
-      ...formData,
-      image: prev.image,
-    }));
-    setShowModal(false);
-
-    setFormData({
-      name: "",
-      workout: "",
-      duration: "",
-      intensity: "",
-      goal: "",
-      calories: "",
-    });
+    
   };
 
   return (
@@ -99,7 +68,7 @@ function App() {
           </div>
         </div>
 
-        <button className="primary-btn" onClick={() => setShowModal(true)}>
+        <button className="primary-btn" >
           Log Workout
         </button>
       </div>
@@ -192,7 +161,6 @@ function App() {
                 <button
                   className="secondary-btn"
                   type="button"
-                  onClick={() => setShowModal(false)}
                 >
                   Cancel
                 </button>
